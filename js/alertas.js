@@ -47,7 +47,7 @@ export const NIVELES_ALERTA = {
 const MEDIDAS_SEGURIDAD = {
     vigilancia: [{ icono: "📡", texto: "<strong>Monitoree</strong> los partes meteorológicos locales." }, { icono: "📱", texto: "Mantenga su dispositivo <strong>cargado</strong> por si hay cortes." }, { icono: "👀", texto: "Observe la evolución de las nubes en la zona." }],
     amarilla: [{ icono: "🏠", texto: "Identifique <strong>lugares seguros</strong> cercanos." }, { icono: "🚫", texto: "Evite el uso de <strong>equipos eléctricos sensibles</strong>." }, { icono: "⚡", texto: "Aléjese de <strong>estructuras metálicas</strong> elevadas." }, { icono: "☂️", texto: "Tenga a mano <strong>paraguas e impermeables</strong>." }],
-    naranja: [{ icono: "🏃", texto: "<strong>Suspenda</strong> toda actividad al aire libre." }, { icono: "🏠", texto: "Busque <strong>refugio en edificaciones</strong> cerradas." }, { icono: "🌳", texto: "Aléjese de <strong>árboles solitarios</strong> y postes." }, { icono: "💧", texto: "Evite <strong>contacto con agua</strong> (no se bañe ni lave)." }, { icono: "🔌", texto: "<strong>Desconecte</strong> equipos electrónicos sensibles." }],
+    naranja: [{ icono: "🏃", texto: "<strong>Suspenda</strong> toda actividad al aire libre." }, { icono: "🏠", texto: "Busque <strong>refugio en edificaciones</strong> cerradas." }, { icono: "🌳", texto: "Aléjese de <strong>torres, antenas</strong> y postes." }, { icono: "💧", texto: "Evite <strong>contacto con agua</strong> (no se bañe ni lave)." }, { icono: "🔌", texto: "<strong>Desconecte</strong> equipos electrónicos sensibles." }],
     roja: [{ icono: "🏛️", texto: "<strong>Refúgiese de inmediato</strong> en un lugar cerrado." }, { icono: "🚫", texto: "No toque <strong>metales ni agua</strong>." }, { icono: "🪑", texto: "Adopte posición de <strong>cuclillas</strong>, pies juntos." }, { icono: "📱", texto: "Mantenga el <strong>móvil cargado</strong>, evite llamadas con cable." }, { icono: "🚗", texto: "Dentro de un <strong>vehículo</strong> es seguro (jaula de Faraday)." }, { icono: "❤️", texto: "Si alguien es fulminado, llame a <strong>emergencias</strong>." }]
 };
 
@@ -122,7 +122,7 @@ function liberarArranque() {
 const RECOMENDACIONES_SPLASH = [
     "🛡️ Evalúe su entorno antes de continuar sus actividades.",
     "🏠 Identifique el refugio cerrado más cercano.",
-    "🌳 Evite árboles solitarios, postes y estructuras metálicas.",
+    "🌳 Evite torres, antenas, postes y estructuras metálicas.",
     "📱 Mantenga su equipo cargado y pendiente de las alertas."
 ];
 
