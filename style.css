@@ -968,6 +968,27 @@ body {
  z-index:40000; text-align:center; pointer-events:none;
 }
 #sara-rt-status[data-ok="true"]{background:#166534}
-#sara-push-button {position:fixed;z-index:41000;bottom:calc(env(safe-area-inset-bottom,0px) + 68px);
- right:12px; max-width:48vw; padding:10px 14px;border:0;border-radius:12px;background:#1d4ed8;color:white;
- font:600 13px system-ui,sans-serif;box-shadow:0 3px 12px #0005}
+#sara-push-button {
+ position:fixed; z-index:41000;
+ bottom:calc(env(safe-area-inset-bottom,0px) + 78px);
+ left:calc(env(safe-area-inset-left,0px) + 12px);
+ width:44px; height:44px; padding:0; border:0; border-radius:50%;
+ display:grid; place-items:center;
+ background:#1d4ed8; color:white; font:22px/1 system-ui,sans-serif;
+ box-shadow:0 3px 12px #0005; cursor:pointer;
+}
+#sara-push-button[hidden]{display:none!important}
+#sara-push-button:hover{background:#1e40af}
+#sara-push-button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:600px){
+ #sara-push-button{bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}
+}
+/* Mantener separados los controles inferiores en la vista pública. */
+body:has(#sara-push-button:not([hidden])) #btn-instalar-pwa{
+ bottom:calc(env(safe-area-inset-bottom,0px) + 132px)!important;
+}
+@media(max-width:600px){
+ body:has(#sara-push-button:not([hidden])) #btn-instalar-pwa{
+  bottom:calc(env(safe-area-inset-bottom,0px) + 94px)!important;
+ }
+}

@@ -50,9 +50,9 @@
          ESTILOS DE LA APLICACIÓN
          ========================================== -->
 
-    <link rel="stylesheet" href="style.css?v=20261216-rt1a">
-    <link rel="stylesheet" href="notifications.css?v=20261216-rt1a">
-    <link rel="stylesheet" href="css/alerts.css?v=20261216-rt1a">
+    <link rel="stylesheet" href="style.css?v=20261216-rt1b">
+    <link rel="stylesheet" href="notifications.css?v=20261216-rt1b">
+    <link rel="stylesheet" href="css/alerts.css?v=20261216-rt1b">
 
     <!-- ==========================================
          ICONOS Y PWA
@@ -97,7 +97,7 @@
                     </div>
 
                     <div class="brand-subtitle">
-                        Keraunos
+                        SARA
                     </div>
                 </div>
 
@@ -114,31 +114,8 @@
             ESTADO METEOROLÓGICO
         </div>
 
-        <div class="vigilance-meta" id="info-content">
+        <div class="vigilance-meta" id="info-content">Consultando</div>
 
-            <div class="vigilance-line">
-
-                <span>⚪</span>
-
-                <span>
-                    <strong>Estado:</strong>
-                    Consultando Firestore…
-                </span>
-
-            </div>
-
-            <div class="vigilance-line">
-
-                <span>📍</span>
-
-                <span>
-                    <strong>Sistema:</strong>
-                    Estado pendiente de confirmación
-                </span>
-
-            </div>
-
-        </div>
 
     </section>
 
@@ -283,18 +260,18 @@
 <!-- El motor realtime verifica la ruta desde Firestore -->
 
 <!-- Configuración Keraunos -->
-<script src="./js/keraunos-config.js?v=20261216-rt1a"></script>
+<script src="./js/keraunos-config.js?v=20261216-rt1b"></script>
 
 <!-- Control de versiones -->
-<script src="./js/version-check.js?v=20261216-rt1a"></script>
+<script src="./js/version-check.js?v=20261216-rt1b"></script>
 
 <!-- Aplicación principal -->
 <script type="module"
-        src="./js/app.js?v=20261216-rt1a"></script>
+        src="./js/app.js?v=20261216-rt1b"></script>
 
 <!-- Instalación PWA -->
 <script type="module">
-    import { initPWAInstall } from "./js/pwa-install.js?v=20261216-rt1a";
+    import { initPWAInstall } from "./js/pwa-install.js?v=20261216-rt1b";
     initPWAInstall();
 </script>
 

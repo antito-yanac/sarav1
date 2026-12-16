@@ -1,5 +1,5 @@
 // SARA Real-Time V1: solo Web Push; sin interceptar fetch ni servir caché antigua.
-const BUILD_SW = "20261216-rt1a";
+const BUILD_SW = "20261216-rt1b";
 self.addEventListener("install",e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{
   const claves=await caches.keys();
