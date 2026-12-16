@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta http-equiv="Cache-Control"
+          content="no-cache, no-store, must-revalidate">
+
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+
+    <title>Antamina · SARA</title>
+
+    <!-- ==========================================
+         OPTIMIZACIÓN DE CONEXIONES
+         ========================================== -->
+
+    <!-- Firestore -->
+    <link rel="preconnect"
+          href="https://firestore.googleapis.com" crossorigin>
+
+    <link rel="dns-prefetch"
+          href="https://firestore.googleapis.com">
+
+    <!-- MapTiler API -->
+    <link rel="preconnect"
+          href="https://api.maptiler.com" crossorigin>
+
+    <link rel="dns-prefetch"
+          href="https://api.maptiler.com">
+
+    <!-- ==========================================
+         LIBRERÍAS LOCALES
+         ========================================== -->
+
+    <!-- Leaflet CSS 1.9.4 -->
+    <link rel="stylesheet"
+          href="./libs/leaflet/leaflet.css?v=1.9.4">
+
+    <!-- MapTiler SDK CSS 3.9.0 -->
+    <link rel="stylesheet"
+          href="./libs/maptiler/maptiler-sdk.css?v=3.9.0">
+
+    <!-- ==========================================
+         ESTILOS DE LA APLICACIÓN
+         ========================================== -->
+
+    <link rel="stylesheet" href="style.css?v=20261215-rt1">
+    <link rel="stylesheet" href="notifications.css?v=20261215-rt1">
+    <link rel="stylesheet" href="css/alerts.css?v=20261215-rt1">
+
+    <!-- ==========================================
+         ICONOS Y PWA
+         ========================================== -->
+
+    <link rel="icon" type="image/png"
+          href="./favicon-96x96.png" sizes="96x96">
+
+    <link rel="shortcut icon" href="./favicon.ico">
+
+    <link rel="apple-touch-icon" sizes="180x180"
+          href="./apple-touch-icon.png">
+
+    <link rel="manifest"
+          href="./manifest.webmanifest?v=20261214-18">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- MAPA A PANTALLA COMPLETA -->
+    <main id="map-container">
+        <div id="map"></div>
+    </main>
+
+    <!-- CABECERA -->
+    <section class="top-ui">
+
+        <div class="left-ui">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    ⚡
+                </div>
+
+                <div>
+                    <div class="brand-name">
+                        ANTAMINA
+                    </div>
+
+                    <div class="brand-subtitle">
+                        Keraunos
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TARJETA INFERIOR -->
+    <section class="info" id="info-panel">
+
+        <div class="vigilance-kicker">
+            ESTADO METEOROLÓGICO
+        </div>
+
+        <div class="vigilance-meta" id="info-content">
+
+            <div class="vigilance-line">
+
+                <span>⚪</span>
+
+                <span>
+                    <strong>Estado:</strong>
+                    Consultando Firestore…
+                </span>
+
+            </div>
+
+            <div class="vigilance-line">
+
+                <span>📍</span>
+
+                <span>
+                    <strong>Sistema:</strong>
+                    Estado pendiente de confirmación
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        Antamina · Información meteorológica · 2026
+    </footer>
+
+</div>
+
+<!-- =========================================================
+     LIBRERÍAS LOCALES — RESPETAR EL ORDEN
+     ========================================================= -->
+
+<!-- 1. Leaflet 1.9.4 -->
+<script src="./libs/leaflet/leaflet.js?v=1.9.4"></script>
+
+<!-- 2. MapTiler SDK 3.9.0 -->
+<script src="./libs/maptiler/maptiler-sdk.umd.min.js?v=3.9.0"></script>
+
+<!-- 3. Plugin MapTiler Leaflet 4.1.0 UMD -->
+<script src="./libs/maptiler/leaflet-maptilersdk.umd.min.js?v=4.1.0"></script>
+
+<!-- =========================================================
+     CONFIGURACIÓN MAPTILER — SESIONES Y CACHÉ
+     ========================================================= -->
+
+<script>
+    (() => {
+
+        "use strict";
+
+        const leafletOK =
+            typeof window.L?.map === "function";
+
+        const sdkOK =
+            !!window.maptilersdk?.config;
+
+        const pluginOK =
+            typeof window.L?.maptiler?.maptilerLayer === "function";
+
+        if (sdkOK) {
+
+            window.maptilersdk.config.session = true;
+            window.maptilersdk.config.caching = true;
+
+            console.info("[MapTiler] SDK local cargado");
+            console.info("[MapTiler] Sesiones habilitadas");
+            console.info("[MapTiler] Caché habilitada");
+
+        } else {
+
+            console.error(
+                "[MapTiler] No se pudo cargar el SDK local"
+            );
+
+        }
+
+        if (leafletOK) {
+
+            console.info(
+                "[Leaflet] Versión:",
+                window.L.version
+            );
+
+        } else {
+
+            console.error(
+                "[Leaflet] No se pudo cargar la librería"
+            );
+
+        }
+
+        if (pluginOK) {
+
+            console.info(
+                "[MapTiler] Plugin Leaflet UMD disponible"
+            );
+
+        } else {
+
+            console.error(
+                "[MapTiler] Plugin Leaflet no disponible"
+            );
+
+        }
+
+        // Diagnóstico global de dependencias
+        window.SARA_MAP_DIAGNOSTIC = {
+
+            leaflet: leafletOK,
+            leafletVersion: window.L?.version ?? null,
+
+            sdk: sdkOK,
+            sdkVersionExpected: "3.9.0",
+
+            plugin: pluginOK,
+            pluginVersionExpected: "4.1.0",
+
+            session:
+                window.maptilersdk?.config?.session ?? false,
+
+            caching:
+                window.maptilersdk?.config?.caching ?? false,
+
+            localLibraries: true,
+
+            ready: leafletOK && sdkOK && pluginOK
+
+        };
+
+        console.groupCollapsed(
+            "[SARA] Diagnóstico de cartografía"
+        );
+
+        console.table(window.SARA_MAP_DIAGNOSTIC);
+
+        console.groupEnd();
+
+        if (window.SARA_MAP_DIAGNOSTIC.ready) {
+
+            console.info(
+                "[SARA] Dependencias cartográficas listas"
+            );
+
+        } else {
+
+            console.warn(
+                "[SARA] Dependencias incompletas. " +
+                "map.js determinará el modo disponible."
+            );
+
+        }
+
+    })();
+</script>
+
+<!-- =========================================================
+     MÓDULOS PRINCIPALES
+     ========================================================= -->
+
+<!-- Guardián de redirección -->
+<!-- El motor realtime verifica la ruta desde Firestore -->
+
+<!-- Configuración Keraunos -->
+<script src="./js/keraunos-config.js?v=20261215-rt1"></script>
+
+<!-- Control de versiones -->
+<script src="./js/version-check.js?v=20261215-rt1"></script>
+
+<!-- Aplicación principal -->
+<script type="module"
+        src="./js/app.js?v=20261215-rt1"></script>
+
+<!-- Instalación PWA -->
+<script type="module">
+    import { initPWAInstall } from "./js/pwa-install.js?v=20261215-rt1";
+    initPWAInstall();
+</script>
+
+</body>
+
+</html>
