@@ -2,7 +2,7 @@ import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 import { modoActivo, idsZona, ZONAS, validarEstado, latidoValido, textoEvento, millis } from "./state-core.mjs?v=20261216-rt1b";
 import { pintarPoligonoZona } from "./map.js?v=20261216-rt1b";
-import { renderEstadoRT } from "./alertas.js?v=20261216-rt1b";
+import { renderEstadoRT } from "./alertas.js?v=20261216-rt1c";
 import { notificarCambioVisible } from "./notifications.js?v=20261216-rt1b";
 const db=obtenerFirestore();
 const server=s=>!s.metadata.fromCache&&!s.metadata.hasPendingWrites;
@@ -61,6 +61,14 @@ function actualizar(){
   const firma=JSON.stringify([gen,completo,zonas.map(z=>[z.distrito,z.nivel,z.confirmado,z.eventId,z.venceMs])]);
   const info=document.getElementById("info-content");
   if(info)info.textContent=msg;
+  // Actualizar únicamente la leyenda del splash, incluso si el estado no cambió.
+  const splash=document.getElementById("sara-verificacion");
+  const pie=document.getElementById("sara-verificacion-estado");
+  if(splash&&pie){
+    const texto=msg==="Consultando"||msg==="Actualizando"?"Actualizando información…":msg;
+    if(pie.textContent!==texto)pie.textContent=texto;
+    splash.dataset.error=String(msg==="Sin conexión"||msg==="No disponible");
+  }
   if(firma===keyAnterior)return; keyAnterior=firma;
   renderEstadoRT(zonas,completo);
   for(const z of zonas){

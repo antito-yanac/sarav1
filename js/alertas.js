@@ -128,12 +128,15 @@ const RECOMENDACIONES_SPLASH = [
 
 if (!ES_PANEL_EMISOR) {
     mostrarBarraTarjetaConsulta();
-    mostrarSplashInicio();
-    arranque.timeoutId = setTimeout(() => {
-        if (!arranque.esperando) return;
-        arranque.porTimeout = true;
-        liberarArranque();
-    }, arranque.TIMEOUT_MS);
+    // index.html ya incluye el splash inmediato. Evitar duplicarlo o cerrarlo por tiempo.
+    if (!document.getElementById("sara-verificacion")) {
+        mostrarSplashInicio();
+        arranque.timeoutId = setTimeout(() => {
+            if (!arranque.esperando) return;
+            arranque.porTimeout = true;
+            liberarArranque();
+        }, arranque.TIMEOUT_MS);
+    }
 }
 
 export function calcularNivelEfectivo(nivelOriginal, timestampInicio, duracionMin, origen = null) {
@@ -906,6 +909,10 @@ export function renderEstadoRT(zonas, confirmado) {
             mensaje:z.confirmado && confirmado===true ? `Nivel ${z.nivel} confirmado.` : "Última alerta conocida · sin confirmar."});
     }
     estado.zonasActivas=nuevas;
+    // El splash solo representa la espera: no tapa alertas activas conocidas
+    // ni desaparece por un timeout, datos de caché o información parcial.
+    const splash=document.getElementById("sara-verificacion");
+    if(splash)splash.hidden=confirmado===true||nuevas.size>0;
     clearInterval(rtTimer);
     if(nuevas.size){
         const cambio=[...nuevas.values()].some(z=>anteriores.get(z.distrito)?.nivel!==z.nivel);
@@ -927,7 +934,10 @@ export function renderEstadoRT(zonas, confirmado) {
             // Nunca desde un resultado vacío, caché, error o datos parciales.
             mostrarAlertaLibre(true);
         } else {
-            cerrarBanner(); mostrarBarraTarjetaConsulta(); ocultarTarjeta();
+            cerrarBanner(); mostrarBarraTarjetaConsulta();
+            // Si se perdió la confirmación, no dejar una tarjeta verde previa detrás del splash.
+            if(splash)document.getElementById("al-tarjeta")?.classList.remove("al-modo-libre");
+            ocultarTarjeta();
             document.getElementById("al-barra-nivel").textContent="ESTADO NO CONFIRMADO";
             document.getElementById("al-barra-desc").textContent="Esperando actualización";
         }
