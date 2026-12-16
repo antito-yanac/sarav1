@@ -17,3 +17,9 @@ export const vapidKey = "BKVA6-Y4MxdANMJqII2QcWJCfTdDBwatRP49G7gpiFW1MvccWah-Vrp
 
 export const ADMIN_EMAIL = "coderjava.01@gmail.com";
 
+
+// Nombres compartidos por el Centro de Control y las reglas Firestore.
+export const COLECCIONES = Object.freeze({
+    USUARIOS: "usuarios",
+    PANIC_ALERTS: "panic_alerts"
+});

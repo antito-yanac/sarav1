@@ -3,8 +3,8 @@
 // Lógica del Panel de Administración (Admin.html)
 // ============================================================
 
-import { obtenerFirestore } from "./firebase-app.js?v=20261215-rt1";
-import { ADMIN_EMAIL, COLECCIONES } from "./firebase-config.js?v=20261215-rt1";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
+import { ADMIN_EMAIL, COLECCIONES } from "./firebase-config.js?v=20261216-rt1a";
 import {
     collection, query, orderBy, limit, where, onSnapshot,
     doc, updateDoc, serverTimestamp

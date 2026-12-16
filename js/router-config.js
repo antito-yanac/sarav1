@@ -1,5 +1,5 @@
 // js/router-config.js
-import { obtenerFirestore } from "./firebase-app.js?v=20261215-rt1";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
 import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
 export async function verificarRuta(paginaActual) {

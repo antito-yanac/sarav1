@@ -11,9 +11,9 @@ import {
     getToken, onMessage, isSupported
 } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-messaging.js";
 
-import { obtenerApp, obtenerFirestore } from "./firebase-app.js?v=20261215-rt1";
-import { vapidKey } from "./firebase-config.js?v=20261215-rt1";
-import { asegurarSesionAnonima } from "./auth-anonima.js?v=20261215-rt1";
+import { obtenerApp, obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
+import { vapidKey } from "./firebase-config.js?v=20261216-rt1a";
+import { asegurarSesionAnonima } from "./auth-anonima.js?v=20261216-rt1a";
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
 let messaging = null;

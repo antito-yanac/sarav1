@@ -1,6 +1,6 @@
 // Protección de interfaz: no se carga el panel antes de verificar la sesión.
 // No sustituye las reglas Firestore; GitHub Pages no ofrece autenticación HTTP.
-import { observarSesion, esAdministrador } from "./auth.js?v=20261215-rt1";
+import { observarSesion, esAdministrador } from "./auth.js?v=20261216-rt1a";
 
 export function protegerPanelAdmin(cargarPanel) {
     if (window.__SARA_ENTRADA_CENTRAL__ !== true) {

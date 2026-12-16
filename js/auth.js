@@ -17,8 +17,8 @@ import {
 // La instancia de Auth sale SIEMPRE de firebase-app.js (única fuente,
 // con setPersistence ya aplicado: la sesión admin sobrevive al cerrar
 // el navegador).
-import { obtenerAuth as obtenerAuthFirebase } from "./firebase-app.js?v=20261215-rt1";
-import { ADMIN_EMAIL } from "./firebase-config.js?v=20261215-rt1";
+import { obtenerAuth as obtenerAuthFirebase } from "./firebase-app.js?v=20261216-rt1a";
+import { ADMIN_EMAIL } from "./firebase-config.js?v=20261216-rt1a";
 
 function obtenerAuth() {
     return obtenerAuthFirebase();

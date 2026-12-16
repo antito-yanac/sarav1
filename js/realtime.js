@@ -1,14 +1,16 @@
-import { obtenerFirestore } from "./firebase-app.js?v=20261215-rt1";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-import { modoActivo, idsZona, ZONAS, validarEstado, latidoValido, textoEvento, millis } from "./state-core.mjs?v=20261215-rt1";
-import { pintarPoligonoZona } from "./map.js?v=20261215-rt1";
-import { renderEstadoRT } from "./alertas.js?v=20261215-rt1";
-import { notificarCambioVisible } from "./notifications.js?v=20261215-rt1";
+import { modoActivo, idsZona, ZONAS, validarEstado, latidoValido, textoEvento, millis } from "./state-core.mjs?v=20261216-rt1a";
+import { pintarPoligonoZona } from "./map.js?v=20261216-rt1a";
+import { renderEstadoRT } from "./alertas.js?v=20261216-rt1a";
+import { notificarCambioVisible } from "./notifications.js?v=20261216-rt1a";
 const db=obtenerFirestore();
 const server=s=>!s.metadata.fromCache&&!s.metadata.hasPendingWrites;
 let modo=null, epoch=null, datos=null, latido=null, cfgOK=false, estadoOK=false, latidoOK=false;
 let stopEstado=null,stopLatido=null, revision=0, cola=Promise.resolve(), ultimoEvento=new Map(), primera=true, keyAnterior="";
 let ultimaVerificacion=0, cerrado=false;
+const errores={config:null,estado:null,latido:null};
+const errorRT=e=>String(e?.code||e?.message||"error de lectura");
 const status=document.createElement("div");
 status.id="sara-rt-status"; status.setAttribute("role","status"); status.setAttribute("aria-live","polite");
 document.body.append(status);
@@ -44,7 +46,10 @@ function actualizar(){
   const atrasado=!auto&&zonas.some(z=>z.confirmado&&Number.isFinite(z.venceMs)&&Date.now()>=z.venceMs);
   if(atrasado)for(const z of zonas)if(Number.isFinite(z.venceMs)&&Date.now()>=z.venceMs)z.confirmado=false;
   const completo=listo&&!atrasado&&zonas.every(z=>z.confirmado);
-  const msg= !navigator.onLine?"Sin internet · último estado no confirmado":!modo?"Consultando modo operativo…":
+  const sinPermiso=Object.values(errores).some(e=>e?.includes("permission-denied"));
+  const msg= !navigator.onLine?"Sin internet · último estado no confirmado":
+    sinPermiso?"Firestore: permiso de lectura denegado · revisar reglas":
+    !modo?(cfgOK?"Modo RT1 sin inicializar · seleccionar en administrador":"Consultando modo operativo…"):
     !cfgOK||!estadoOK?"Reconectando con Firestore · estado no confirmado":
     !fresco?"Scraper sin verificación reciente · último estado conocido":
     atrasado?"Transición pendiente del servidor · no se libera por reloj local":
@@ -53,10 +58,10 @@ function actualizar(){
   pintarStatus(msg,completo);
   // Se conservan los colores de alerta conocidos, pero nunca verde no confirmado.
   const firma=JSON.stringify([gen,completo,zonas.map(z=>[z.distrito,z.nivel,z.confirmado,z.eventId,z.venceMs])]);
-  if(firma===keyAnterior)return; keyAnterior=firma;
-  renderEstadoRT(zonas,completo);
   const info=document.getElementById("info-content");
   if(info)info.textContent=msg;
+  if(firma===keyAnterior)return; keyAnterior=firma;
+  renderEstadoRT(zonas,completo);
   for(const z of zonas){
     if(z.confirmado&&z.eventId){
       const prev=ultimoEvento.get(z.distrito);
@@ -81,6 +86,7 @@ function actualizar(){
 function comenzarModo(m,e,conservar=false){
   revision++; stopEstado?.();stopLatido?.();
   modo=m;epoch=e;estadoOK=false;latidoOK=false;keyAnterior="";
+  errores.estado=null;errores.latido=null;
   if(!conservar){datos=null;latido=null;primera=true;ultimoEvento.clear();}
   actualizar();
   if(!m)return;
@@ -88,17 +94,20 @@ function comenzarModo(m,e,conservar=false){
   stopEstado=escuchar(doc(db,"estados_actuales",m),s=>{
     if(gen!==revision)return;
     estadoOK=server(s)&&s.exists()&&validarEstado(s.data(),m,e);
+    if(server(s))errores.estado=estadoOK?null:s.exists()?"estado-invalido":"documento-no-existe";
     if(estadoOK)datos=s.data();
     actualizar();
-  },()=>{if(gen===revision){estadoOK=false;actualizar()}});
+  },e=>{if(gen===revision){errores.estado=errorRT(e);estadoOK=false;actualizar()}});
   if(m==="keraunos_automatico")stopLatido=escuchar(doc(db,"sistema","keraunos_heartbeat"),s=>{
     if(gen!==revision)return;
-    latidoOK=server(s)&&s.exists(); if(latidoOK)latido=s.data(); actualizar();
-  },()=>{if(gen===revision){latidoOK=false;actualizar()}});
+    latidoOK=server(s)&&s.exists(); if(server(s))errores.latido=latidoOK?null:"documento-no-existe";
+    if(latidoOK)latido=s.data(); actualizar();
+  },e=>{if(gen===revision){errores.latido=errorRT(e);latidoOK=false;actualizar()}});
 }
 const refConfig=doc(db,"sistema","config_pagina");
 function recibirConfig(s){
   cfgOK=server(s)&&s.exists();
+  if(server(s))errores.config=s.exists()?null:"documento-no-existe";
   if(!cfgOK){actualizar();return;}
   const cfg=s.data(), m=modoActivo(cfg);
   if(m){
@@ -109,7 +118,7 @@ function recibirConfig(s){
   else actualizar();
 }
 export function iniciarTiempoReal(){
-  const conectarConfig=()=>escuchar(refConfig,recibirConfig,()=>{cfgOK=false;actualizar()});
+  const conectarConfig=()=>escuchar(refConfig,recibirConfig,e=>{errores.config=errorRT(e);cfgOK=false;actualizar()});
   let stop=conectarConfig();
   actualizar();const reloj=setInterval(actualizar,3000);
   // Al volver de suspensión o recuperar red, se exige una nueva confirmación,
@@ -127,7 +136,7 @@ export function iniciarTiempoReal(){
   window.addEventListener("online",recuperar);window.addEventListener("offline",offline);
   document.addEventListener("visibilitychange",recuperar);window.addEventListener("pageshow",pageshow);
   window.addEventListener("sara-push",push);
-  window.SARA_REALTIME={diagnostico:()=>({modo,epoch,cfgOK,estadoOK,latidoOK,fresco:latidoValido(latido),zonas:datos?.zonas}),recuperar};
+  window.SARA_REALTIME={diagnostico:()=>({modo,epoch,cfgOK,estadoOK,latidoOK,fresco:latidoValido(latido),errores:{...errores},zonas:datos?.zonas}),recuperar};
   return ()=>{cerrado=true;stop();stopEstado?.();stopLatido?.();clearInterval(reloj);
     window.removeEventListener("online",recuperar);window.removeEventListener("offline",offline);document.removeEventListener("visibilitychange",recuperar);window.removeEventListener("pageshow",pageshow);window.removeEventListener("sara-push",push);};
 }

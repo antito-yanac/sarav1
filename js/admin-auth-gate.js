@@ -1,6 +1,6 @@
 // Centro de Control: único punto de inicio de sesión administrativo.
 // Los otros paneles exigen esta sesión; las reglas de Firestore son la barrera real.
-import { iniciarSesion, cerrarSesion, observarSesion, esAdministrador, traducirErrorAuth } from "./auth.js?v=20261215-rt1";
+import { iniciarSesion, cerrarSesion, observarSesion, esAdministrador, traducirErrorAuth } from "./auth.js?v=20261216-rt1a";
 
 const loginScreen = document.getElementById("login-screen");
 const appScreen = document.getElementById("app-screen");
@@ -37,19 +37,34 @@ function ocultarCentral() {
 }
 
 async function iniciarModulos() {
-    if (!panelModulo) panelModulo = await import("./admin-panel.js?v=20261215-rt1");
-    if (!window.__SARA_ADMIN_AUTENTICADO) return;
-    panelModulo.iniciarAdminPanel();
-    if (!modulosCargados) {
-        if (!recursosModulo) recursosModulo = await import("./recursos-admin.js?v=20261215-rt1");
-        if (!window.__SARA_ADMIN_AUTENTICADO) return;
-        recursosModulo.iniciarRecursosAdmin();
-        modulosCargados = true;
-    }
+    // La selección operativa es el núcleo de RT1. Se inicia primero y
+    // nunca depende de los paneles secundarios de usuarios/SOS/recursos.
     if (!detenerContingencia) {
-        const modulo = await import("./contingencia-admin.js?v=20261215-rt1");
+        const modulo = await import("./contingencia-admin.js?v=20261216-rt1a");
         if (!window.__SARA_ADMIN_AUTENTICADO) return;
         detenerContingencia = modulo.iniciarContingenciaAdmin();
+    }
+
+    try {
+        if (!panelModulo) panelModulo = await import("./admin-panel.js?v=20261216-rt1a");
+        if (!window.__SARA_ADMIN_AUTENTICADO) return;
+        panelModulo.iniciarAdminPanel();
+    } catch (e) {
+        console.warn("Panel secundario de usuarios/SOS no disponible:", e?.message || e);
+        const usuarios = document.getElementById("usuarios-lista");
+        if (usuarios) usuarios.textContent = "Panel de usuarios/SOS no disponible. El modo meteorológico sigue operativo.";
+    }
+    // El repositorio entregado no contiene recursos-admin.js. Evitar
+    // un 404 fatal; puede habilitarse si se dispone del módulo original.
+    if (!modulosCargados && document.documentElement.dataset.saraRecursosAdmin === "true") {
+        try {
+            if (!recursosModulo) recursosModulo = await import("./recursos-admin.js?v=20261216-rt1a");
+            if (!window.__SARA_ADMIN_AUTENTICADO) return;
+            recursosModulo.iniciarRecursosAdmin();
+            modulosCargados = true;
+        } catch (e) {
+            console.warn("Módulo opcional de recursos no disponible:", e?.message || e);
+        }
     }
 }
 

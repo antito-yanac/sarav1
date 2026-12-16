@@ -7,8 +7,8 @@
 //     inmediatamente para que no se reviva la alerta.
 // ============================================================
 
-//import { reproducirSonidoAlerta, detenerSonidoAlerta } from "./notifications.js?v=20261215-rt1";
-import { reproducirSonidoAlerta, detenerSonidoAlerta, mostrarToast } from "./notifications.js?v=20261215-rt1";
+//import { reproducirSonidoAlerta, detenerSonidoAlerta } from "./notifications.js?v=20261216-rt1a";
+import { reproducirSonidoAlerta, detenerSonidoAlerta, mostrarToast } from "./notifications.js?v=20261216-rt1a";
 
 const VERDE_BASE = "#22c55e";
 const ZONAS_OCULTAS_MANUAL = ["Zona 4 - Tajo"];
@@ -211,7 +211,7 @@ function asegurarEstructuraDOM() {
     });
 }
 
-async function obtenerModuloMapa() { try { return await import("./map.js?v=20261215-rt1"); } catch (e) { return null; } }
+async function obtenerModuloMapa() { try { return await import("./map.js?v=20261216-rt1a"); } catch (e) { return null; } }
 
 function iniciarIntervalMaestro() { if (estado.intervalMaestro !== null) return; estado.intervalMaestro = setInterval(tickMaestro, 1000); }
 function detenerIntervalMaestro() { if (estado.intervalMaestro !== null) { clearInterval(estado.intervalMaestro); estado.intervalMaestro = null; } }
@@ -264,7 +264,7 @@ function tiempoRestanteZona(zona) { if(zona.rt) return Math.max(0,Math.ceil(((zo
 
 export async function pintarZonasBaseSiProcede() {
     try {
-        const mod = await import("./map.js?v=20261215-rt1");
+        const mod = await import("./map.js?v=20261216-rt1a");
         if (mod && typeof mod.pintarZonasBaseVerde === "function") await mod.pintarZonasBaseVerde();
     } catch (e) { console.warn("alertas.js: no se pudo pintar zonas base:", e); }
 }
@@ -776,7 +776,7 @@ function verMapaAlerta() {
         o?.classList.remove("al-libre");
         
         // ✅ Corregido con el nombre real de la función
-        import("./map.js?v=20261215-rt1").then(mod => {
+        import("./map.js?v=20261216-rt1a").then(mod => {
             if (mod && typeof mod.mostrarMiUbicacion === "function") {
                 mod.mostrarMiUbicacion();
             }

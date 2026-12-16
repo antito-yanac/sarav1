@@ -1,6 +1,6 @@
-import { obtenerFirestore } from "./firebase-app.js?v=20261215-rt1";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
 import { doc, runTransaction, serverTimestamp, collection } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-import { modoActivo, validarEstado, estadoVacio, latidoValido, idZona, idsZona, crearManual, textoEvento, millis } from "./state-core.mjs?v=20261215-rt1";
+import { modoActivo, validarEstado, estadoVacio, latidoValido, idZona, idsZona, crearManual, textoEvento, millis } from "./state-core.mjs?v=20261216-rt1a";
 const db = obtenerFirestore();
 export const configRef = doc(db,"sistema","config_pagina");
 export const refEstado = modo => doc(db,"estados_actuales",modo);

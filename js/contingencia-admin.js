@@ -1,8 +1,8 @@
-import { obtenerFirestore, obtenerAuth } from "./firebase-app.js?v=20261215-rt1";
-import { esAdministrador } from "./auth.js?v=20261215-rt1";
+import { obtenerFirestore, obtenerAuth } from "./firebase-app.js?v=20261216-rt1a";
+import { esAdministrador } from "./auth.js?v=20261216-rt1a";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-import { cambiarModo, configRef, refLatido } from "./operacion.js?v=20261215-rt1";
-import { modoActivo, latidoValido, millis } from "./state-core.mjs?v=20261215-rt1";
+import { cambiarModo, configRef, refLatido } from "./operacion.js?v=20261216-rt1a";
+import { modoActivo, latidoValido, millis } from "./state-core.mjs?v=20261216-rt1a";
 export function iniciarContingenciaAdmin(){
  const $=id=>document.getElementById(id),root=$("cc-control");
  if(!root)return()=>{};
