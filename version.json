@@ -1,4 +1,4 @@
 {
-  "build": "20261215-rt1",
+  "build": "20261216-rt1a",
   "nota": "Versión de software; las alertas usan Firestore en tiempo real."
 }
