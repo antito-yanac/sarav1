@@ -17,7 +17,7 @@ import {
     setPersistence,
     browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
-import { firebaseConfig } from "./firebase-config.js?v=20261216-rt1a";
+import { firebaseConfig } from "./firebase-config.js?v=20261216-rt1b";
 
 let appInstance = null;
 let firestoreInstance = null;
@@ -60,7 +60,7 @@ export function obtenerAuth() {
 }
 
 // Compatibilidad: exportar también como propiedades para módulos que
-// hacían `import { auth, db } from "./firebase-config.js?v=20261216-rt1a"`.
+// hacían `import { auth, db } from "./firebase-config.js?v=20261216-rt1b"`.
 export const app  = obtenerApp();
 export const db   = obtenerFirestore();
 export const auth = obtenerAuth();

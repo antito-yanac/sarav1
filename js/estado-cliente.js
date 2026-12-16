@@ -13,7 +13,7 @@
 //   - FIX 9: resetearHistorial() detiene el intervalo para evitar fugas.
 // ============================================================
 
-import { mostrarAlertaCompleta, mostrarAlertaLibre, quitarAlerta, marcarArranqueListo } from "./alertas.js?v=20261216-rt1a";
+import { mostrarAlertaCompleta, mostrarAlertaLibre, quitarAlerta, marcarArranqueListo } from "./alertas.js?v=20261216-rt1b";
 
 const ESTADO_URL    = "./estado.json";
 const APP_CONFIG    = window.__APP_CONFIG__ || { modo: "index" };
@@ -290,7 +290,7 @@ export function iniciarEstadoCliente(opciones = {}) {
         if (document.visibilityState === "visible") {
             console.log("[estado-cliente] Pestaña visible: forzando sincronización inmediata.");
             ciclo();
-            import("./map.js?v=20261216-rt1a").then(mod => {
+            import("./map.js?v=20261216-rt1b").then(mod => {
                 if (mod && typeof mod.invalidateSize === "function") mod.invalidateSize();
             }).catch(() => {});
         }

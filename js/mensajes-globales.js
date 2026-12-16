@@ -1,5 +1,5 @@
 // js/mensajes-globales.js
-import { obtenerFirestore, obtenerAuth } from "./firebase-app.js?v=20261216-rt1a";
+import { obtenerFirestore, obtenerAuth } from "./firebase-app.js?v=20261216-rt1b";
 import { collection, query, orderBy, limit, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
 const db = obtenerFirestore();

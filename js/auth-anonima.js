@@ -5,10 +5,10 @@
 // que las reglas de Firestore puedan verificar.
 // ============================================================
 
-//import { auth } from "./firebase-config.js?v=20261216-rt1a";
-//import { auth } from "./firebase-app.js?v=20261216-rt1a";
-import { obtenerAuth, obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
-//import { COLECCIONES } from "./firebase-config.js?v=20261216-rt1a";
+//import { auth } from "./firebase-config.js?v=20261216-rt1b";
+//import { auth } from "./firebase-app.js?v=20261216-rt1b";
+import { obtenerAuth, obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
+//import { COLECCIONES } from "./firebase-config.js?v=20261216-rt1b";
 
 // Inicializamos las referencias AQUÍ:
 const auth = obtenerAuth();

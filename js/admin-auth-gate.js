@@ -1,6 +1,6 @@
 // Centro de Control: único punto de inicio de sesión administrativo.
 // Los otros paneles exigen esta sesión; las reglas de Firestore son la barrera real.
-import { iniciarSesion, cerrarSesion, observarSesion, esAdministrador, traducirErrorAuth } from "./auth.js?v=20261216-rt1a";
+import { iniciarSesion, cerrarSesion, observarSesion, esAdministrador, traducirErrorAuth } from "./auth.js?v=20261216-rt1b";
 
 const loginScreen = document.getElementById("login-screen");
 const appScreen = document.getElementById("app-screen");
@@ -40,13 +40,13 @@ async function iniciarModulos() {
     // La selección operativa es el núcleo de RT1. Se inicia primero y
     // nunca depende de los paneles secundarios de usuarios/SOS/recursos.
     if (!detenerContingencia) {
-        const modulo = await import("./contingencia-admin.js?v=20261216-rt1a");
+        const modulo = await import("./contingencia-admin.js?v=20261216-rt1b");
         if (!window.__SARA_ADMIN_AUTENTICADO) return;
         detenerContingencia = modulo.iniciarContingenciaAdmin();
     }
 
     try {
-        if (!panelModulo) panelModulo = await import("./admin-panel.js?v=20261216-rt1a");
+        if (!panelModulo) panelModulo = await import("./admin-panel.js?v=20261216-rt1b");
         if (!window.__SARA_ADMIN_AUTENTICADO) return;
         panelModulo.iniciarAdminPanel();
     } catch (e) {
@@ -58,7 +58,7 @@ async function iniciarModulos() {
     // un 404 fatal; puede habilitarse si se dispone del módulo original.
     if (!modulosCargados && document.documentElement.dataset.saraRecursosAdmin === "true") {
         try {
-            if (!recursosModulo) recursosModulo = await import("./recursos-admin.js?v=20261216-rt1a");
+            if (!recursosModulo) recursosModulo = await import("./recursos-admin.js?v=20261216-rt1b");
             if (!window.__SARA_ADMIN_AUTENTICADO) return;
             recursosModulo.iniciarRecursosAdmin();
             modulosCargados = true;

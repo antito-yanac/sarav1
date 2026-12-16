@@ -1,9 +1,9 @@
-import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
 import { doc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-import { modoActivo, idsZona, ZONAS, validarEstado, latidoValido, textoEvento, millis } from "./state-core.mjs?v=20261216-rt1a";
-import { pintarPoligonoZona } from "./map.js?v=20261216-rt1a";
-import { renderEstadoRT } from "./alertas.js?v=20261216-rt1a";
-import { notificarCambioVisible } from "./notifications.js?v=20261216-rt1a";
+import { modoActivo, idsZona, ZONAS, validarEstado, latidoValido, textoEvento, millis } from "./state-core.mjs?v=20261216-rt1b";
+import { pintarPoligonoZona } from "./map.js?v=20261216-rt1b";
+import { renderEstadoRT } from "./alertas.js?v=20261216-rt1b";
+import { notificarCambioVisible } from "./notifications.js?v=20261216-rt1b";
 const db=obtenerFirestore();
 const server=s=>!s.metadata.fromCache&&!s.metadata.hasPendingWrites;
 let modo=null, epoch=null, datos=null, latido=null, cfgOK=false, estadoOK=false, latidoOK=false;
@@ -47,14 +47,15 @@ function actualizar(){
   if(atrasado)for(const z of zonas)if(Number.isFinite(z.venceMs)&&Date.now()>=z.venceMs)z.confirmado=false;
   const completo=listo&&!atrasado&&zonas.every(z=>z.confirmado);
   const sinPermiso=Object.values(errores).some(e=>e?.includes("permission-denied"));
-  const msg= !navigator.onLine?"Sin internet · último estado no confirmado":
-    sinPermiso?"Firestore: permiso de lectura denegado · revisar reglas":
-    !modo?(cfgOK?"Modo RT1 sin inicializar · seleccionar en administrador":"Consultando modo operativo…"):
-    !cfgOK||!estadoOK?"Reconectando con Firestore · estado no confirmado":
-    !fresco?"Scraper sin verificación reciente · último estado conocido":
-    atrasado?"Transición pendiente del servidor · no se libera por reloj local":
-    !completo?"Estado parcial · zonas pendientes de confirmar":
-    auto?"En tiempo real · Keraunos automático":modo==="keraunos_manual"?"En tiempo real · Keraunos manual":"En tiempo real · StrikeGuard manual";
+  // Etiquetas públicas: sin nombres de servicios ni detalles de configuración.
+  const msg= !navigator.onLine?"Sin conexión":
+    sinPermiso?"No disponible":
+    !modo?(cfgOK?"Sin confirmar":"Consultando"):
+    !cfgOK||!estadoOK?"Reconectando":
+    !fresco?"Sin confirmar":
+    atrasado?"Actualizando":
+    !completo?"Sin confirmar":
+    "Tiempo real";
   pintarStatus(msg,completo);
   // Se conservan los colores de alerta conocidos, pero nunca verde no confirmado.
   const firma=JSON.stringify([gen,completo,zonas.map(z=>[z.distrito,z.nivel,z.confirmado,z.eventId,z.venceMs])]);
@@ -112,7 +113,7 @@ function recibirConfig(s){
   const cfg=s.data(), m=modoActivo(cfg);
   if(m){
     const strike=location.pathname.endsWith("strikeguard.html");
-    if((m==="strikeguard_manual")!==strike){pintarStatus("Cambiando de modalidad…");location.replace(m==="strikeguard_manual"?"./strikeguard.html":"./index.html");return;}
+    if((m==="strikeguard_manual")!==strike){pintarStatus("Actualizando");location.replace(m==="strikeguard_manual"?"./strikeguard.html":"./index.html");return;}
   }
   if(m!==modo||cfg.epoch!==epoch)comenzarModo(m,cfg.epoch);
   else actualizar();

@@ -1,5 +1,5 @@
-import { cambiarModo, refEstado } from "./operacion.js?v=20261216-rt1a";
-import { millis } from "./state-core.mjs?v=20261216-rt1a";
+import { cambiarModo, refEstado } from "./operacion.js?v=20261216-rt1b";
+import { millis } from "./state-core.mjs?v=20261216-rt1b";
 // js/admin.js
 //
 // Panel de Alertas — Antamina
@@ -13,19 +13,19 @@ import { millis } from "./state-core.mjs?v=20261216-rt1a";
 //     la última zona manual o al liberar todas.
 // ============================================================
 
-import { inicializarFirebase, mostrarToast } from "./notifications.js?v=20261216-rt1a";
-import { enviarMensajePush } from "./mensajes.js?v=20261216-rt1a";
-import { cerrarSesion, observarSesion, esAdministrador } from "./auth.js?v=20261216-rt1a";
-import { NIVELES_ALERTA, calcularNivelEfectivo } from "./alertas.js?v=20261216-rt1a";
-import { iniciarEstadoCliente } from "./estado-cliente.js?v=20261216-rt1a";
+import { inicializarFirebase, mostrarToast } from "./notifications.js?v=20261216-rt1b";
+import { enviarMensajePush } from "./mensajes.js?v=20261216-rt1b";
+import { cerrarSesion, observarSesion, esAdministrador } from "./auth.js?v=20261216-rt1b";
+import { NIVELES_ALERTA, calcularNivelEfectivo } from "./alertas.js?v=20261216-rt1b";
+import { iniciarEstadoCliente } from "./estado-cliente.js?v=20261216-rt1b";
 import { getFirestore, collection, query, orderBy, limit, onSnapshot,
          doc, setDoc, serverTimestamp, addDoc } 
     from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
 import { getAuth } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-auth.js";
 
-//import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
-import { obtenerFirestore, obtenerApp } from "./firebase-app.js?v=20261216-rt1a";
+//import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
+import { obtenerFirestore, obtenerApp } from "./firebase-app.js?v=20261216-rt1b";
 const db = obtenerFirestore();
 const auth = getAuth(obtenerApp()); 
 // ======================================================

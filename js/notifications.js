@@ -11,9 +11,9 @@ import {
     getToken, onMessage, isSupported
 } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-messaging.js";
 
-import { obtenerApp, obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
-import { vapidKey } from "./firebase-config.js?v=20261216-rt1a";
-import { asegurarSesionAnonima } from "./auth-anonima.js?v=20261216-rt1a";
+import { obtenerApp, obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
+import { vapidKey } from "./firebase-config.js?v=20261216-rt1b";
+import { asegurarSesionAnonima } from "./auth-anonima.js?v=20261216-rt1b";
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
 
 let messaging = null;
@@ -213,24 +213,41 @@ export async function inicializarFirebase(){
     // Los paneles emisores no necesitan solicitar permisos para publicar.
     if(document.documentElement.hasAttribute("data-sara-panel-emisor") || /admin/i.test(location.pathname))return null;
     let btn=document.getElementById("sara-push-button");
+    // La interfaz de activación desaparece cuando el navegador concede avisos.
+    // El registro de FCM y el desbloqueo de audio existente no se modifican.
+    const permisoConcedido=()=> "Notification" in window && Notification.permission==="granted";
     if(!btn){
         btn=document.createElement("button");btn.id="sara-push-button";btn.type="button";
-        btn.textContent="🔔 Activar avisos y sonido";document.body.append(btn);
+        btn.textContent="🔔";btn.title="Activar sonido";
+        btn.setAttribute("aria-label","Activar sonido");
+        btn.hidden=permisoConcedido();
+        document.body.append(btn);
         btn.addEventListener("click",async()=>{
             desbloquearAudioContext();reproducirSonido();
-            if(!("Notification" in window)){btn.textContent="Push no disponible · instalar SARA";return;}
+            if(!("Notification" in window)){
+                mostrarToast("Avisos no disponibles","Comprueba los permisos del navegador.","alerta");
+                return;
+            }
             try{
                 // Solicitar inmediatamente en el gesto del usuario (iOS/Android).
                 const permiso=Notification.permission==="default"?await Notification.requestPermission():Notification.permission;
-                if(permiso!=="granted"){btn.textContent="🔕 Permiso bloqueado · Ajustes";return;}
-                btn.textContent="Registrando avisos…";await registrarPush();
-                btn.textContent="🔔 Avisos activos · probar sonido";
-            }catch(e){btn.textContent="⚠️ Reintentar avisos";mostrarToast("Avisos no confirmados",e.message,"alerta");}
+                if(permiso!=="granted"){
+                    mostrarToast("Activar avisos","Permite las notificaciones en los ajustes del navegador.","alerta");
+                    return;
+                }
+                btn.hidden=true;
+                await registrarPush();
+            }catch(e){
+                btn.hidden=permisoConcedido();
+                console.warn("Push:",e);
+                mostrarToast("Avisos no disponibles","Inténtalo nuevamente más tarde.","alerta");
+            }
         });
     }
-    if("Notification" in window&&Notification.permission==="granted"){
-        try{await registrarPush();btn.textContent="🔔 Avisos activos · probar sonido";}
-        catch(e){btn.textContent="⚠️ Reintentar avisos";}
+    if(permisoConcedido()){
+        btn.hidden=true;
+        try{await registrarPush();}
+        catch(e){console.warn("Push:",e);}
     }
     return currentToken;
 }

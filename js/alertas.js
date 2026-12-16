@@ -7,8 +7,8 @@
 //     inmediatamente para que no se reviva la alerta.
 // ============================================================
 
-//import { reproducirSonidoAlerta, detenerSonidoAlerta } from "./notifications.js?v=20261216-rt1a";
-import { reproducirSonidoAlerta, detenerSonidoAlerta, mostrarToast } from "./notifications.js?v=20261216-rt1a";
+//import { reproducirSonidoAlerta, detenerSonidoAlerta } from "./notifications.js?v=20261216-rt1b";
+import { reproducirSonidoAlerta, detenerSonidoAlerta, mostrarToast } from "./notifications.js?v=20261216-rt1b";
 
 const VERDE_BASE = "#22c55e";
 const ZONAS_OCULTAS_MANUAL = ["Zona 4 - Tajo"];
@@ -105,15 +105,15 @@ function liberarArranque() {
         const pie = document.getElementById("al-splash-estado");
         const rechazado = window.__SARA_REST_STATUS__ === 429;
         const textoPie = rechazado
-            ? "Servidor no disponible — no es tu conexión. Intenta en unos minutos"
-            : "Sin confirmación del servidor — reconectando";
+            ? "No disponible"
+            : "Reconectando";
         if (pie) pie.innerHTML = "<span class=\"al-splash-punto al-splash-punto-error\"></span>" + textoPie;
             
         const barraNivel = document.getElementById("al-barra-nivel");
         const barraDesc = document.getElementById("al-barra-desc");
         if (barraNivel) barraNivel.textContent = "SIN CONEXIÓN";
-        if (barraDesc) barraDesc.textContent = "No se pudo consultar el estado del servidor";
-        try { mostrarToast("Estado sin confirmar", "No se pudo consultar el servidor. Reconexión automática.", "alerta", false); } catch (e) { }
+        if (barraDesc) barraDesc.textContent = "Reconectando";
+        try { mostrarToast("Estado sin confirmar", "Reconectando automáticamente.", "alerta", false); } catch (e) { }
         return;
     }
     if (estado.zonasActivas.size === 0 && !libreYaCerradoPorUsuario) mostrarAlertaLibre(true);
@@ -211,7 +211,7 @@ function asegurarEstructuraDOM() {
     });
 }
 
-async function obtenerModuloMapa() { try { return await import("./map.js?v=20261216-rt1a"); } catch (e) { return null; } }
+async function obtenerModuloMapa() { try { return await import("./map.js?v=20261216-rt1b"); } catch (e) { return null; } }
 
 function iniciarIntervalMaestro() { if (estado.intervalMaestro !== null) return; estado.intervalMaestro = setInterval(tickMaestro, 1000); }
 function detenerIntervalMaestro() { if (estado.intervalMaestro !== null) { clearInterval(estado.intervalMaestro); estado.intervalMaestro = null; } }
@@ -264,7 +264,7 @@ function tiempoRestanteZona(zona) { if(zona.rt) return Math.max(0,Math.ceil(((zo
 
 export async function pintarZonasBaseSiProcede() {
     try {
-        const mod = await import("./map.js?v=20261216-rt1a");
+        const mod = await import("./map.js?v=20261216-rt1b");
         if (mod && typeof mod.pintarZonasBaseVerde === "function") await mod.pintarZonasBaseVerde();
     } catch (e) { console.warn("alertas.js: no se pudo pintar zonas base:", e); }
 }
@@ -730,7 +730,7 @@ export function mostrarBarraTarjetaConsulta() {
         if(barra){barra.style.background="#334155";barra.style.setProperty("--al-color","#94a3b8");barra.style.setProperty("--al-color-dark","#334155");barra.style.setProperty("--al-glow","transparent");}
         document.getElementById("al-barra-icono").textContent = "⏳";
         document.getElementById("al-barra-nivel").textContent = "ACTUALIZANDO";
-        document.getElementById("al-barra-desc").textContent = "Consultando el estado del servidor…";
+        document.getElementById("al-barra-desc").textContent = "Consultando";
         document.getElementById("al-barra-tiempo").textContent = "";
         barra?.classList.add("al-visible");
     } catch (e) { }
@@ -776,7 +776,7 @@ function verMapaAlerta() {
         o?.classList.remove("al-libre");
         
         // ✅ Corregido con el nombre real de la función
-        import("./map.js?v=20261216-rt1a").then(mod => {
+        import("./map.js?v=20261216-rt1b").then(mod => {
             if (mod && typeof mod.mostrarMiUbicacion === "function") {
                 mod.mostrarMiUbicacion();
             }
@@ -903,7 +903,7 @@ export function renderEstadoRT(zonas, confirmado) {
         const n=NIVELES_ALERTA[z.nivel];
         nuevas.set(z.distrito,{...z,sectorOriginal:null,rt:true,nivelKey:z.nivel,nivelActual:z.nivel,
             titulo:`⚡ ${n.nombre.toUpperCase()} — ${z.distrito}`,
-            mensaje:z.confirmado && confirmado===true ? `Nivel ${z.nivel} confirmado por el servidor.` : "Última alerta conocida; estado pendiente de confirmación."});
+            mensaje:z.confirmado && confirmado===true ? `Nivel ${z.nivel} confirmado.` : "Última alerta conocida · sin confirmar."});
     }
     estado.zonasActivas=nuevas;
     clearInterval(rtTimer);
@@ -929,7 +929,7 @@ export function renderEstadoRT(zonas, confirmado) {
         } else {
             cerrarBanner(); mostrarBarraTarjetaConsulta(); ocultarTarjeta();
             document.getElementById("al-barra-nivel").textContent="ESTADO NO CONFIRMADO";
-            document.getElementById("al-barra-desc").textContent="Esperando información válida del servidor";
+            document.getElementById("al-barra-desc").textContent="Esperando actualización";
         }
     }
 }

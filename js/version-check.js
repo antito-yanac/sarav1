@@ -1,6 +1,6 @@
 // La revisión de versiones solo actualiza SOFTWARE, nunca datos de alerta.
 (() => {
-  const BUILD_INSTALLED = "20261216-rt1a";
+  const BUILD_INSTALLED = "20261216-rt1b";
   let ultima=0,recargando=false;
   async function comprobar(){
     if(recargando||document.visibilityState==="hidden"||Date.now()-ultima<10000)return;

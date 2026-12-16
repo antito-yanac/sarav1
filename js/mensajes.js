@@ -1,7 +1,7 @@
 import { collection, doc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-firestore.js";
-import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1a";
-import { publicarManual, configRef } from "./operacion.js?v=20261216-rt1a";
-import { modoActivo } from "./state-core.mjs?v=20261216-rt1a";
+import { obtenerFirestore } from "./firebase-app.js?v=20261216-rt1b";
+import { publicarManual, configRef } from "./operacion.js?v=20261216-rt1b";
+import { modoActivo } from "./state-core.mjs?v=20261216-rt1b";
 export async function enviarMensajePush(titulo,cuerpo,datosAlerta=null){
   const nombre=window.__APP_CONFIG__?.coleccion||"mensajes_push";
   if(datosAlerta && ["alerta","alerta-resuelta"].includes(datosAlerta.tipo)){
