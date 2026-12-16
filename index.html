@@ -16,6 +16,67 @@
 
     <title>Antamina · SARA</title>
 
+    <!-- Splash público: estilos críticos locales para mostrarlo desde el primer render. -->
+    <style>
+        #sara-verificacion {
+            position: fixed; inset: 0; z-index: 29999;
+            display: flex; flex-direction: column; align-items: center;
+            overflow-y: auto; overscroll-behavior: contain;
+            padding: max(10px, env(safe-area-inset-top)) 12px max(10px, env(safe-area-inset-bottom));
+            background: rgba(8,15,29,.68);
+            backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            color: #fff;
+        }
+        #sara-verificacion[hidden] { display: none !important; }
+        #sara-verificacion .sv-panel {
+            box-sizing: border-box; flex: 0 0 auto;
+            width: min(100%, 640px); margin: auto 0;
+            padding: 26px 30px 24px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.13), transparent 65%),
+                        linear-gradient(160deg, #1e3a8a, #0f172a);
+            border: 3px solid #3b82f6; border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.5); text-align: center;
+        }
+        #sara-verificacion .sv-icono {
+            display: grid; place-items: center; width: 110px; height: 110px;
+            margin: 0 auto 12px; font-size: 80px; line-height: 1;
+            border: 2px solid rgba(96,165,250,.28); border-radius: 50%;
+            box-shadow: 0 0 20px rgba(59,130,246,.22);
+        }
+        #sara-verificacion .sv-badge {
+            display: inline-block; padding: 3px 12px; border-radius: 99px;
+            background: #4f8ce5; color: #fff;
+            font-size: 12px; letter-spacing: .5px; font-weight: 800;
+        }
+        #sara-verificacion h2 { margin: 14px 0 10px; font-size: 24px; line-height: 1.2; }
+        #sara-verificacion .sv-lema { font-size: 15px; line-height: 1.55; margin: 0; }
+        #sara-verificacion .sv-guia { margin: 20px 0 0; text-align: left; font-size: 14px; line-height: 1.45; }
+        #sara-verificacion .sv-guia ul { list-style: none; margin: 8px 0 0; padding: 0; }
+        #sara-verificacion .sv-guia li { display: flex; align-items: baseline; gap: 6px; margin: 4px 0; }
+        #sara-verificacion .sv-estado {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            margin: 30px 0 0; font-size: 13px; line-height: 1.4; color: #dfebff;
+        }
+        #sara-verificacion .sv-punto {
+            flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%;
+            background: #60a5fa; animation: sv-pulso 1.2s ease-in-out infinite;
+        }
+        #sara-verificacion[data-error="true"] .sv-punto { background: #fbbf24; animation: none; }
+        @keyframes sv-pulso { 0%,100% { opacity:.35; } 50% { opacity:1; } }
+        @media (max-width: 600px) {
+            #sara-verificacion .sv-panel { padding: 20px 16px; }
+            #sara-verificacion .sv-icono { width: 90px; height: 90px; font-size: 65px; }
+            #sara-verificacion h2 { font-size: 22px; }
+            #sara-verificacion .sv-lema { font-size: 14px; }
+            #sara-verificacion .sv-guia { font-size: 13px; }
+            #sara-verificacion .sv-estado { margin-top: 22px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #sara-verificacion .sv-punto { animation: none; }
+        }
+    </style>
+
     <!-- ==========================================
          OPTIMIZACIÓN DE CONEXIONES
          ========================================== -->
@@ -72,6 +133,27 @@
 </head>
 
 <body>
+
+<!-- Visible antes de cargar los módulos; el visor RT controla su cierre. -->
+<section id="sara-verificacion" aria-labelledby="sv-titulo">
+    <div class="sv-panel">
+        <div class="sv-icono" aria-hidden="true">⛈️</div>
+        <span class="sv-badge">SISTEMA DE VIGILANCIA</span>
+        <h2 id="sv-titulo">SARA</h2>
+        <p class="sv-lema">¡TU SEGURIDAD ES NUESTRA PRIORIDAD!</p>
+        <p class="sv-lema">La naturaleza avisa, SARA te protege.</p>
+        <div class="sv-guia">
+            <strong>Recomendaciones ante tormentas eléctricas:</strong>
+            <ul>
+                <li><span aria-hidden="true">🛡️</span> Evalúe su entorno antes de continuar sus actividades.</li>
+                <li><span aria-hidden="true">🏠</span> Identifique el refugio cerrado más cercano.</li>
+                <li><span aria-hidden="true">🌳</span> Evite árboles solitarios, postes y estructuras metálicas.</li>
+                <li><span aria-hidden="true">📱</span> Mantenga su equipo cargado y pendiente de las alertas.</li>
+            </ul>
+        </div>
+        <p class="sv-estado" role="status" aria-live="polite"><span class="sv-punto" aria-hidden="true"></span><span id="sara-verificacion-estado">Actualizando información…</span></p>
+    </div>
+</section>
 
 <div class="app">
 
@@ -267,7 +349,7 @@
 
 <!-- Aplicación principal -->
 <script type="module"
-        src="./js/app.js?v=20261216-rt1b"></script>
+        src="./js/app.js?v=20261216-rt1c"></script>
 
 <!-- Instalación PWA -->
 <script type="module">
