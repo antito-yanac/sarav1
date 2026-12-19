@@ -1,0 +1,4 @@
+{
+  "build": "20261219-rt4",
+  "nota": "Versión de software; las alertas usan Firestore en tiempo real."
+}
