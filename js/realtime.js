@@ -55,7 +55,7 @@ function actualizar(){
   const completo=listo&&!atrasado&&zonas.every(z=>z.confirmado);
   const sinPermiso=Object.values(errores).some(e=>e?.includes("permission-denied"));
   // Etiquetas públicas: sin nombres de servicios ni detalles de configuración.
-  const msg= !navigator.✅?"Sin conexión":
+  const msg= !navigator.onLine?"Sin conexión":
     sinPermiso?"No disponible":
     !modo?(cfgOK?"Sin confirmar":"Consultando"):
     !cfgOK||!estadoOK?"Reconectando":
