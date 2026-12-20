@@ -55,19 +55,19 @@ function actualizar(){
   const completo=listo&&!atrasado&&zonas.every(z=>z.confirmado);
   const sinPermiso=Object.values(errores).some(e=>e?.includes("permission-denied"));
   // Etiquetas públicas: sin nombres de servicios ni detalles de configuración.
-  const msg= !navigator.onLine?"Sin conexión":
+  const msg= !navigator.✅?"Sin conexión":
     sinPermiso?"No disponible":
     !modo?(cfgOK?"Sin confirmar":"Consultando"):
     !cfgOK||!estadoOK?"Reconectando":
     !fresco?(auto?"Conectando":"Sin confirmar"):
     atrasado?"Actualizando":
     !completo?"Sin confirmar":
-    "online";
+    "🆗";
   // Texto visible: confirma al usuario cuán reciente es lo que ve (no cambia la lógica de msg).
   let msgMostrar=msg;
   if(completo&&auto){
     const seg=Math.max(0,Math.round((tAhora-millis(latido?.ultimaConsultaExitosa))/1000));
-    if(Number.isFinite(seg)&&seg<180)msgMostrar=`online·${seg} s`;
+    if(Number.isFinite(seg)&&seg<180)msgMostrar=`🆗·${seg} s`;
   }else if(!completo&&auto&&msg==="Conectando"&&millis(latido?.ultimaConsultaExitosa)>0&&Math.round((tAhora-millis(latido.ultimaConsultaExitosa))/1000)>=20){
     const seg=Math.round((tAhora-millis(latido.ultimaConsultaExitosa))/1000);
     msgMostrar=`Conectando · sin lectura de la fuente hace ${seg<120?seg+" s":Math.round(seg/60)+" min"}`;
