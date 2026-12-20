@@ -63,7 +63,7 @@ function actualizar(){
     atrasado?"Actualizando":
     !completo?"Sin confirmar":
     "🆗";
-  // Texto visible: confirma al usuario cuán reciente es lo que ve (no cambia la lógica de msg).
+  // tiempo real online Texto visible: confirma al usuario cuán reciente es lo que ve (no cambia la lógica de msg).
   let msgMostrar=msg;
   if(completo&&auto){
     const seg=Math.max(0,Math.round((tAhora-millis(latido?.ultimaConsultaExitosa))/1000));
