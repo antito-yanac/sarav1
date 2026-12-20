@@ -67,7 +67,8 @@ function actualizar(){
   let msgMostrar=msg;
   if(completo&&auto){
     const seg=Math.max(0,Math.round((tAhora-millis(latido?.ultimaConsultaExitosa))/1000));
-    if(Number.isFinite(seg)&&seg<180)msgMostrar=`🆗·${seg} s`;
+    //if(Number.isFinite(seg)&&seg<180)msgMostrar=`🆗·${seg} s`;
+    if(Number.isFinite(seg)&&seg<180)msgMostrar=`🆗`;
   }else if(!completo&&auto&&msg==="Conectando"&&millis(latido?.ultimaConsultaExitosa)>0&&Math.round((tAhora-millis(latido.ultimaConsultaExitosa))/1000)>=20){
     const seg=Math.round((tAhora-millis(latido.ultimaConsultaExitosa))/1000);
     msgMostrar=`Conectando · sin lectura de la fuente hace ${seg<120?seg+" s":Math.round(seg/60)+" min"}`;
